@@ -26,7 +26,7 @@ function TopNav() {
             <BrandMark />
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="text-lg sm:text-xl font-bold tracking-tight leading-none uppercase text-[#000080]">LCOTEC</h1>
+                <h1 className="text-lg sm:text-xl font-bold tracking-tight leading-none uppercase text-[#1C0269]">LCOTEC</h1>
                 <span className="hidden sm:inline-flex items-center rounded-full border border-border/60 bg-card/70 px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
                   Solar Load Calculator
                 </span>
