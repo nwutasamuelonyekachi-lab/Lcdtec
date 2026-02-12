@@ -1,18 +1,42 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
-});
+export const BatteryTypeSchema = z.enum(["Lithium", "AGM", "Lead Acid"]);
+export type BatteryType = z.infer<typeof BatteryTypeSchema>;
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
+export const ApplianceInputSchema = z.object({
+  name: z.string().min(1),
+  watts: z.number().min(0),
+  quantity: z.number().min(0),
+  hoursUsed: z.number().min(0),
 });
+export type ApplianceInput = z.infer<typeof ApplianceInputSchema>;
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+export const CalculateInputSchema = z.object({
+  batteryType: BatteryTypeSchema,
+  appliances: z.array(ApplianceInputSchema),
+});
+export type CalculateInput = z.infer<typeof CalculateInputSchema>;
+
+export const RowResultSchema = z.object({
+  name: z.string(),
+  watts: z.number(),
+  quantity: z.number(),
+  hoursUsed: z.number(),
+  rowWatts: z.number(),
+  rowWhPerDay: z.number(),
+});
+export type RowResult = z.infer<typeof RowResultSchema>;
+
+export const CalculateResponseSchema = z.object({
+  itemsToBePowered: z.array(z.string()),
+  rows: z.array(RowResultSchema),
+  totalWatts: z.number(),
+  totalWhPerDay: z.number(),
+  totalWhIncludingSurge: z.number(),
+  inverterKVA: z.number(),
+  recommendedInverterKVA: z.number(),
+  batteryCount: z.number().int().min(0),
+  panelCount: z.number().int().min(0),
+  batteryType: BatteryTypeSchema,
+});
+export type CalculateResponse = z.infer<typeof CalculateResponseSchema>;
