@@ -1,0 +1,139 @@
+You are an expert full‑stack web developer. Build a responsive “Solar Load Calculator” web app.
+
+Tech stack:
+- Frontend: HTML5, CSS3, vanilla JavaScript
+- Backend: PHP (no frameworks)
+
+Goal
+----
+Create a calculator similar to the attached screenshot:
+
+- Card/section title: “Household Items”
+- Subtitle: “Enter the power ratings and usage details for your household appliances below.”
+- A table with columns:
+  1. Appliance (label only)
+  2. Watts (W) – numeric inputs
+  3. Quantity – numeric inputs
+  4. Hours Used – numeric inputs
+
+Preload rows (all editable):
+1. Light Bulb – Watts: 10, Hours: 6
+2. Ceiling Fan – Watts: 60, Hours: 8
+3. Standing Fan – Watts: 70, Hours: 8
+4. Mobile Phone – Watts: 10, Hours: 2
+5. TV – Watts: 100, Hours: 6
+6. Freezer – Watts: 200, Hours: 24
+7. Water Pump – Watts: 750, Hours: 2
+
+Below the table:
+- Label: “Battery Type”
+- `<select>` with options: Lithium, AGM, Lead Acid (Lithium default)
+- Large full‑width button: “Calculate”
+
+Results section
+---------------
+Under the button, show a results card. It must **always** output these 4 lines in this exact format (values are dynamic):
+
+1. `Items to be powered: <comma-separated list of appliances where quantity > 0>.`
+   - If none selected, show a dash: `Items to be powered: -.`
+
+2. `Total Watt-Hours (including surge): <totalWhIncludingSurge> Wh.`
+
+3. `Recommended Inverter: <sizeKVA>kVA.`
+
+4. `Recommended Batteries: <batteryCount> pcs of <Battery Type> Batteries.`
+
+5. `Recommended Panels: <panelCount> pcs of 400W panels.`
+
+On initial load or when all quantities are zero, it’s fine if the values are:
+`Items to be powered: -.`
+`Total Watt-Hours (including surge): 0.00 Wh.`
+`Recommended Inverter: 1kVA.`
+`Recommended Batteries: 0 pcs of Lithium Batteries.`
+`Recommended Panels: 0 pcs of 400W panels.`
+
+Calculations
+------------
+For each row:
+- rowWatts = watts * quantity
+- rowWhPerDay = rowWatts * hoursUsed
+
+Totals:
+- totalWatts = Σ rowWatts
+- totalWhPerDay = Σ rowWhPerDay
+
+Assume a 20% surge/oversize margin:
+- totalWhIncludingSurge = totalWhPerDay * 1.2
+
+Inverter sizing:
+- Use total instantaneous watts with surge: totalWattsWithSurge = totalWatts * 1.2
+- Convert to kVA assuming PF = 0.8:
+  inverterKVA = totalWattsWithSurge / (0.8 * 1000)
+- Add safety margin of 25%: inverterKVA *= 1.25
+- Round UP to nearest standard size: [1, 1.5, 2, 3.5, 5, 7.5, 10] kVA
+- Output that as `Recommended Inverter: <value>kVA.`
+
+Battery sizing:
+- Assume system voltage = 12 V
+- Usable depth of discharge (DoD):
+  - Lithium: 0.9
+  - AGM: 0.6
+  - Lead Acid: 0.5
+- Assume target autonomy = 1 day
+- requiredWh = totalWhPerDay
+- requiredAh = requiredWh / (systemVoltage * DoD)
+- Assume one battery is 12 V, 200 Ah
+- batteryCount = ceil(requiredAh / 200)
+- When totalWhPerDay is 0, batteryCount must be 0.
+- Output: `Recommended Batteries: <batteryCount> pcs of <Battery Type> Batteries.`
+
+Panel sizing:
+- Assume:
+  - Panel rating: 400 W
+  - Average peak sun hours: 4 h/day
+  - System efficiency: 0.8
+- Energy per panel per day:
+  panelWhPerDay = 400 * 4 * 0.8
+- panelCount = ceil(totalWhPerDay / panelWhPerDay)
+- When totalWhPerDay is 0, panelCount must be 0.
+- Never display NaN or Infinity; always show a non‑negative integer.
+- Output: `Recommended Panels: <panelCount> pcs of 400W panels.`
+
+Architecture & behaviour
+------------------------
+- Main page should **not** reload on Calculate.
+- JavaScript:
+  - Reads all inputs, validates numbers (>= 0).
+  - Shows inline error messages for invalid fields.
+  - Sends JSON via `fetch()` POST to `calculate.php`.
+- `calculate.php`:
+  - Reads JSON from `php://input`
+  - Validates/sanitizes data
+  - Performs calculations above
+  - Returns JSON with:
+    - per-row results
+    - totalWatts, totalWhPerDay, totalWhIncludingSurge
+    - inverterKVA
+    - batteryCount
+    - panelCount
+    - itemsToBePowered list
+- Frontend uses the response to render the 4 lines exactly as specified.
+
+Files to output
+---------------
+Return complete code for four files:
+
+1. `index.html`
+   - Includes the table, dropdown, button, and empty results area.
+   - Links `style.css` and `script.js`.
+
+2. `style.css`
+   - Clean, modern styling similar to the screenshot: centered card, subtle shadow, responsive table, styled button.
+
+3. `script.js`
+   - Handles data collection, validation, `fetch` to `calculate.php`, and DOM updates for the results section.
+
+4. `calculate.php`
+   - Implements all formulas and returns JSON.
+
+Use clear variable names and add brief comments so I can easily adjust formulas later.
