@@ -35,8 +35,11 @@ export const CalculateResponseSchema = z.object({
   totalWhIncludingSurge: z.number(),
   inverterKVA: z.number(),
   recommendedInverterKVA: z.number(),
+  inverterSizeKW: z.number(),
   batteryCount: z.number().int().min(0),
+  batteryStorageKWh: z.number(),
   panelCount: z.number().int().min(0),
+  solarArraySizeKW: z.number(),
   batteryType: BatteryTypeSchema,
 });
 export type CalculateResponse = z.infer<typeof CalculateResponseSchema>;

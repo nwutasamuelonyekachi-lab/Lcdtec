@@ -467,24 +467,24 @@ export default function SolarLoadCalculator() {
                 <ResultLine
                   data-testid="result-inverter"
                   icon={<Calculator className="h-4 w-4" />}
-                  label="Recommended Inverter:"
-                  value={`${Number.isFinite(calc.data.recommendedInverterKVA) ? calc.data.recommendedInverterKVA : 0}kVA.`}
+                  label="Inverter Size:"
+                  value={`${calc.data.inverterSizeKW} kW (${calc.data.recommendedInverterKVA} kVA).`}
                   tone="primary"
                 />
 
                 <ResultLine
                   data-testid="result-batteries"
                   icon={<CircuitBoard className="h-4 w-4" />}
-                  label="Recommended Batteries:"
-                  value={`${Number.isFinite(calc.data.batteryCount) ? calc.data.batteryCount : 0} pcs of ${calc.data.batteryType} Batteries.`}
+                  label="Battery Storage:"
+                  value={`${calc.data.batteryStorageKWh} kWh (${calc.data.batteryCount} pcs of ${calc.data.batteryType} Batteries).`}
                   tone="accent"
                 />
 
                 <ResultLine
                   data-testid="result-panels"
                   icon={<PanelTop className="h-4 w-4" />}
-                  label="Recommended Panels:"
-                  value={`${Number.isFinite(calc.data.panelCount) ? calc.data.panelCount : 0} pcs of 400W panels.`}
+                  label="Solar Array Size:"
+                  value={`${calc.data.solarArraySizeKW} kW (${calc.data.panelCount} × 400W panels).`}
                   tone="accent"
                 />
               </div>
