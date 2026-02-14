@@ -27,14 +27,14 @@ import {
 
 type RowErrors = Partial<Record<keyof ApplianceInput, string>>;
 
-const PRELOAD: Omit<ApplianceInput, "quantity"> & { quantity?: number }[] = [
-  { name: "Light Bulb", watts: 10, hoursUsed: 6 },
-  { name: "Ceiling Fan", watts: 60, hoursUsed: 8 },
-  { name: "Standing Fan", watts: 70, hoursUsed: 8 },
-  { name: "Mobile Phone", watts: 10, hoursUsed: 2 },
-  { name: "TV", watts: 100, hoursUsed: 6 },
-  { name: "Freezer", watts: 200, hoursUsed: 24 },
-  { name: "Water Pump", watts: 750, hoursUsed: 2 },
+const PRELOAD: ApplianceInput[] = [
+  { name: "Light Bulb", watts: 10, hoursUsed: 6, quantity: 0 },
+  { name: "Ceiling Fan", watts: 60, hoursUsed: 8, quantity: 0 },
+  { name: "Standing Fan", watts: 70, hoursUsed: 8, quantity: 0 },
+  { name: "Mobile Phone", watts: 10, hoursUsed: 2, quantity: 0 },
+  { name: "TV", watts: 100, hoursUsed: 6, quantity: 0 },
+  { name: "Freezer", watts: 200, hoursUsed: 24, quantity: 0 },
+  { name: "Water Pump", watts: 750, hoursUsed: 2, quantity: 0 },
 ];
 
 function safe2(n: unknown): string {
@@ -59,14 +59,7 @@ function validateRow(row: ApplianceInput): RowErrors {
 
 export default function SolarLoadCalculator() {
   const [batteryType, setBatteryType] = useState<BatteryType>("Lithium");
-  const [rows, setRows] = useState<ApplianceInput[]>(
-    PRELOAD.map((r) => ({
-      name: r.name,
-      watts: r.watts,
-      hoursUsed: r.hoursUsed,
-      quantity: 0,
-    }))
-  );
+  const [rows, setRows] = useState<ApplianceInput[]>(PRELOAD);
   const [touched, setTouched] = useState<Record<number, Partial<Record<keyof ApplianceInput, boolean>>>>({});
   const [submitAttempted, setSubmitAttempted] = useState(false);
 

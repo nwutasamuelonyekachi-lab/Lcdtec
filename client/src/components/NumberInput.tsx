@@ -11,6 +11,7 @@ export function NumberInput({
   "data-testid": dataTestId,
   ariaLabel,
   invalid,
+  ...props
 }: {
   value: number | "";
   onChange: (next: number | "") => void;
@@ -22,7 +23,7 @@ export function NumberInput({
   "data-testid"?: string;
   ariaLabel?: string;
   invalid?: boolean;
-}) {
+} & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <input
       data-testid={dataTestId}
@@ -46,6 +47,7 @@ export function NumberInput({
         className
       )}
       placeholder={placeholder}
+      {...props}
     />
   );
 }

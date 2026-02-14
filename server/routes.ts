@@ -68,15 +68,18 @@ function calculateSolarLoad(input: z.infer<typeof api.solarLoad.calculate.input>
   const requiredWh = totalWhPerDay;
   const requiredAh = requiredWh > 0 ? requiredWh / (systemVoltage * dod) : 0;
   const batteryCount = requiredWh > 0 ? Math.ceil(requiredAh / 200) : 0;
-  
+
+  const panelWhPerDay = 400 * 4 * 0.8;
+  const panelCount = totalWhPerDay > 0 ? Math.ceil(totalWhPerDay / panelWhPerDay) : 0;
+
   // New metrics:
   // 1. Inverter kW (assuming PF=1 for simplicity, matches kVA)
   const inverterSizeKW = Number(recommendedInverterKVA.toFixed(1));
-  
+
   // 2. Battery Storage in kWh
   // One battery is 12V * 200Ah = 2.4kWh
   const batteryStorageKWh = Number((batteryCount * 12 * 200 / 1000).toFixed(1));
-  
+
   // 3. Solar Array Size in kW
   const solarArraySizeKW = Number((panelCount * 400 / 1000).toFixed(1));
 
