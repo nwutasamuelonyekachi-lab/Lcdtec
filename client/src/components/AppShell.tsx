@@ -72,7 +72,7 @@ function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="text-sm text-muted-foreground">
-            <span className="font-semibold text-foreground">LCOTEC</span> — sized for real life, built with
+            <span className="font-semibold text-foreground">Lcdtec</span> — sized for real life, built with
             crisp UX.
           </div>
           <div className="text-xs text-muted-foreground">
